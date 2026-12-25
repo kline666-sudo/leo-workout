@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>訓練課表｜54歲・重訓3年</title>
 <style>
-:root{--bg:#EFEFED;--card:#fff;--ink:#222;--teal:#335C6B;--muted:#7C7C74;--dim:#4A4A46;--hair:#D8D8D2;--red:#D93A2B;--orange:#E8862E;--green:#8A9B84}
+:root{--bg:#EAF0F7;--card:#fff;--ink:#222;--teal:#1D4E89;--muted:#7C7C74;--dim:#4A4A46;--hair:#C9D6E6;--red:#D93A2B;--orange:#2E7FC2;--green:#5B8DBF}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",sans-serif}
 .wrap{max-width:1060px;margin:0 auto;padding:36px 22px 80px}
 .eyebrow{font-size:.7rem;letter-spacing:.3em;color:var(--muted)}
@@ -79,6 +79,7 @@ B:{label:'課表 B',day1:{squat:1,hinge:1},day2:{push:2,pull:3}},
 C:{label:'課表 C',day1:{squat:4,hinge:2},day2:{push:3,pull:4}}
 };
 const VIDEOS=["死蟲式", "鳥狗式", "臀橋（喚醒啟動）", "槓鈴背蹲", "平板啞鈴臥推", "保加利亞分腿蹲", "登階", "啞鈴側平舉", "臀橋", "羅馬尼亞硬舉", "啞鈴羅馬尼亞硬舉", "正握引體向上", "啞鈴臀推", "單臂啞鈴划船（扶椅支撐）", "槌式彎舉", "站姿啞鈴彎舉", "懸垂抬膝", "槓鈴前蹲", "站姿槓鈴肩推", "單腿羅馬尼亞硬舉（徒手／輕重）", "六角槓硬舉", "相撲硬舉", "上斜啞鈴臥推", "單腿羅馬尼亞硬舉", "水平腿推", "單腳腿推", "哈克深蹲", "坐姿滑輪划船", "反握引體向上", "啞鈴地板臥推", "臀橋（負重）", "仰臥啞鈴臂屈伸", "懸垂舉腿"];
+const IGVIDEOS={"臥推": ["https://www.instagram.com/reel/DZv1_COj1h3/", "https://www.instagram.com/reel/CgHieC-F67S/"], "深蹲/高腳杯深蹲": ["https://www.instagram.com/reel/DYMhiedAkAB/", "https://www.instagram.com/reel/C4s7yS4uapR/"], "肩推": ["https://www.instagram.com/reel/CsjAkS6tR3B/", "https://www.instagram.com/reel/CfjIND-gGxS/"], "分腿蹲/弓步": ["https://www.instagram.com/reel/DYMhiedAkAB/", "https://www.instagram.com/reel/CfUBIDLD2nm/"], "飛鳥/夾胸或伏地挺身": ["https://www.instagram.com/reel/CrIu9iKgG23/", "https://www.instagram.com/reel/Cfy22hFleeM/", "https://www.instagram.com/p/CQcywnLA1pj/"], "三頭/雙槓": ["https://www.instagram.com/reel/CgoqUEejJCH/", "https://www.instagram.com/reel/CgHOqBgDB4H/", "https://www.instagram.com/reel/CfthtHPjzta/"], "核心棒式/死蟲": ["https://www.instagram.com/reel/CrvZSsWON_u/", "https://www.instagram.com/reel/Clc3lyDjfJd/", "https://www.instagram.com/reel/CjXdPXTp47H/"], "小腿提踵": ["https://www.instagram.com/reel/CqXsbwahiTI/", "https://www.instagram.com/reel/CpaIWmBj8V0/", "https://www.instagram.com/reel/ChrrwZjDPBN/"], "划船": ["https://www.instagram.com/reel/C3Xmp_-pqh1/", "https://www.instagram.com/reel/CiNSII9DcZD/", "https://www.instagram.com/reel/CgCAElYjWWA/"], "RDL/硬舉": ["https://www.instagram.com/reel/Dapt-nqzSEO/", "https://www.instagram.com/reel/C5_BhKpvJGY/", "https://www.instagram.com/reel/C5a0qkNvjQU/"], "下拉/引體": ["https://www.instagram.com/reel/CiNSII9DcZD/", "https://www.instagram.com/reel/ChCrmESDLw0/", "https://www.instagram.com/reel/CfL93fTjlwn/"], "臀推/臀橋": ["https://www.instagram.com/reel/DYzQEUUyg91/", "https://www.instagram.com/reel/ClIkGjUs6Ll/"], "側平舉": ["https://www.instagram.com/reel/CdizyJpDQoO/", "https://www.instagram.com/reel/CfG0cBND1N5/"], "彎舉": ["https://www.instagram.com/reel/CoH8n-TDMhS/", "https://www.instagram.com/reel/Cj3Gi_mjXOS/", "https://www.instagram.com/reel/Ck8h5dmDjNv/"], "核心抗旋/抬腿": ["https://www.instagram.com/reel/C6ptPdovOlv/", "https://www.instagram.com/reel/CfB0I7wB7yj/"]};
 let plan='A',day=1;const chosen={};const store=JSON.parse(localStorage.getItem('workout_sets_v1')||'{}');function saveStore(){localStorage.setItem('workout_sets_v1',JSON.stringify(store))}function toggleSet(k,i){store[k]=store[k]||{done:[],weight:''};store[k].done[i]=!store[k].done[i];saveStore();render()}function setWeight(k,v){store[k]=store[k]||{done:[],weight:''};store[k].weight=v;saveStore()}
 let restTimer=null,restLeft=0,restKey='';
 function startGlobalRest(sec){
@@ -107,18 +108,18 @@ function startRest(k,sec,btn){
 }
 function slots(){
  if(day===1)return[
-  {block:1,title:'功能性（啟動）',hint:'選 1～2 項',items:[['啟動一','activation',0],['啟動二','activation',2]]},
-  {block:2,title:'大肌肉（主項）',hint:'各選 1 項',items:[['蹲主項','squat',PLANS[plan].day1.squat],['髖鉸鏈主項','hinge',PLANS[plan].day1.hinge]]},
-  {block:3,title:'部分肌肉',hint:'選 2 項',items:[['單腿／臀輔助一','legPartial',0],['單腿／臀輔助二','legPartial',3]]},
-  {block:4,title:'核心收尾',hint:'選 2 項',items:[['核心一','core',0],['核心二','core',1]]}];
+  {block:1,title:'複合運動',hint:'Day A',items:[['臥推','push',0],['深蹲/高腳杯深蹲','squat',3]]},
+  {block:2,title:'大肌肉',hint:'Day A',items:[['肩推','push',4],['分腿蹲/弓步','legPartial',0]]},
+  {block:3,title:'部分肌肉',hint:'Day A',items:[['飛鳥/夾胸或伏地挺身','upperPartial',4],['三頭/雙槓','upperPartial',3],['小腿提踵','legPartial',3]]},
+  {block:4,title:'核心收尾',hint:'Day A',items:[['核心棒式/死蟲','core',0]]}];
  return[
-  {block:1,title:'功能性（啟動）',hint:'選 1～2 項',items:[['啟動一','activation',0],['啟動二','activation',1]]},
-  {block:2,title:'大肌肉（主項）',hint:'各選 1 項',items:[['推主項','push',PLANS[plan].day2.push],['拉主項','pull',PLANS[plan].day2.pull]]},
-  {block:3,title:'部分肌肉',hint:'選 2～3 項',items:[['肩／手臂一','upperPartial',0],['肩／手臂二','upperPartial',1],['肩／手臂三','upperPartial',3]]},
-  {block:4,title:'核心收尾',hint:'選 2 項',items:[['核心一','core',3],['核心二','core',4]]}];
+  {block:1,title:'複合運動',hint:'Day B',items:[['划船','pull',3],['RDL/硬舉','hinge',0]]},
+  {block:2,title:'大肌肉',hint:'Day B',items:[['下拉/引體','pull',2],['臀推/臀橋','legPartial',3]]},
+  {block:3,title:'部分肌肉',hint:'Day B',items:[['側平舉','upperPartial',0],['彎舉','upperPartial',2]]},
+  {block:4,title:'核心收尾',hint:'Day B',items:[['核心抗旋/抬腿','core',2]]}];
 }
 function renderTabs(){
-  document.getElementById('dayTabs').innerHTML=[1,2].map(d=>`<button class="tab ${d===day?'active':''}" onclick="day=${d};render()">${d===1?'第一天・臀腿':'第二天・上肢＋核心'}</button>`).join('');
+  document.getElementById('dayTabs').innerHTML=[1,2].map(d=>`<button class="tab ${d===day?'active':''}" onclick="day=${d};render()">${d===1?'Day A':'Day B'}</button>`).join('');
 }
 function render(){
  renderTabs();
@@ -129,7 +130,7 @@ function render(){
    const sk=day+'-'+label+'-'+o.name; const st=store[sk]||{done:[],weight:''};
    return `<div class="slot"><div class="slot-label">${label}<small>同類別 ${POOL[pool].length} 種可選</small></div>
    <select onchange="chosen['${key}']=+this.value;render()">${POOL[pool].map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${x.name}</option>`).join('')}</select>
-   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${VIDEOS.includes(o.name)?`<a href="videos.html#${encodeURIComponent(o.name)}" style="color:var(--teal);font-weight:800">▶ 教學影片</a>`:'<span style="color:var(--muted)">無影片連結</span>'}</div>
+   <div class="meta"><b>${o.sets} 組 × ${o.reps}</b><br>RIR ${o.rir}・${o.note}<br>${(IGVIDEOS[label]||[]).map((u,i)=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--teal);font-weight:800;margin-right:10px">▶ IG影片${i+1}</a>`).join('')||'<span style="color:var(--muted)">無影片連結</span>'}</div>
    <div class="setrow">${Array.from({length:o.sets},(_,i)=>`<button class="setbtn ${st.done[i]?'done':''}" onclick="toggleSet('${sk}',${i})"><b>${st.done[i]?'✓':i+1}</b><span>第${i+1}組</span></button>`).join('')}<input class="weight" placeholder="重量 例:60kg" value="${st.weight||''}" onchange="setWeight('${sk}',this.value)"></div></div>`}).join('')}
  </section>`).join('');
 }
